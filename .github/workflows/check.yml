@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
+  style-audit:
     runs-on: macos-latest
     steps:
       - name: Check out repository
@@ -39,14 +39,53 @@ jobs:
           repo="$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')"
           owner="${repo%%/*}"
           name="${repo#*/homebrew-}"
-          tap="$owner/$name"
           tap_dir="$(brew --repository)/Library/Taps/$owner/homebrew-$name"
           mkdir -p "$(dirname "$tap_dir")"
           ln -s "$GITHUB_WORKSPACE" "$tap_dir"
-          echo "TAP=$tap" >> "$GITHUB_ENV"
+          echo "TAP=$owner/$name" >> "$GITHUB_ENV"
 
       - name: brew style
         run: brew style "$TAP"
 
       - name: brew audit
         run: brew audit --tap "$TAP" --strict --online
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Apple Silicon: sender (arm64-only) + receiver (arm64 build)
+          - os: macos-15
+            casks: targetbridge targetbridge-receiver
+          # Intel: receiver (x86_64 build) only; sender is arm64-only
+          - os: macos-15-intel
+            casks: targetbridge-receiver
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@master
+
+      - name: Link repository as a Homebrew tap
+        run: |
+          repo="$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')"
+          owner="${repo%%/*}"
+          name="${repo#*/homebrew-}"
+          tap_dir="$(brew --repository)/Library/Taps/$owner/homebrew-$name"
+          mkdir -p "$(dirname "$tap_dir")"
+          ln -s "$GITHUB_WORKSPACE" "$tap_dir"
+          echo "TAP=$owner/$name" >> "$GITHUB_ENV"
+
+      - name: Install and uninstall casks
+        run: |
+          for cask in ${{ matrix.casks }}; do
+            echo "::group::install $cask"
+            brew install --cask --verbose "$TAP/$cask"
+            echo "::endgroup::"
+            echo "::group::uninstall $cask"
+            brew uninstall --cask --zap "$TAP/$cask"
+            echo "::endgroup::"
+          done
