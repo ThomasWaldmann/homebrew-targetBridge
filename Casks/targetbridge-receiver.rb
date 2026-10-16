@@ -1,16 +1,21 @@
 cask "targetbridge-receiver" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "3.0.1"
-  sha256 arm:   "64fed768dac2bff7742e21a421e99b1bb344cdb621bb8cd576840d65d61dcf13",
-         intel: "3c0fb16a85aa1714a4a8437369177818ddb5b6bc56f343e21559e1f0897a8242"
+  version "3.6.0"
+  sha256 arm:   "b4242c311200bf7883c4f7d5bb0290bbbc714ae07eecaaa2c574fc7219f95fb0",
+         intel: "1a93170e68291d2820f405362777ab6623f50c86f51bf904231aea660c0fb677"
+
+  on_arm do
+    depends_on macos: :sequoia
+  end
+  on_intel do
+    depends_on macos: :sonoma
+  end
 
   url "https://github.com/swellweb/targetBridge/releases/download/v#{version}/TargetBridge-Receiver-#{arch}.app.zip"
   name "TargetBridge Receiver"
   desc "Act as an external display for another computer over Thunderbolt Bridge"
   homepage "https://github.com/swellweb/targetBridge"
-
-  depends_on macos: :big_sur
 
   app "TargetBridge Receiver.app"
 

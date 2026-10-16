@@ -1,13 +1,15 @@
 cask "targetbridge" do
-  version "3.0.1"
-  sha256 "437469d228b3ad6820769cc06a304c91fecfeccc28dc8dcbad24c00499ac745f"
+  arch arm: "arm64", intel: "x86_64"
 
-  url "https://github.com/swellweb/targetBridge/releases/download/v#{version}/TargetBridge-arm64.app.zip"
+  version "3.6.0"
+  sha256 arm:   "190b485f55174148dcb48ba897f9e9813a42bc54977fb8c10958f1cffed3682e",
+         intel: "b5c4164ca96b24da6d72bae69391def1e1c93d03885f64746488e40b13733238"
+
+  url "https://github.com/swellweb/targetBridge/releases/download/v#{version}/TargetBridge-#{arch}.app.zip"
   name "TargetBridge"
   desc "Use a second computer as an external display over Thunderbolt Bridge"
   homepage "https://github.com/swellweb/targetBridge"
 
-  depends_on arch: :arm64
   depends_on macos: :sonoma
 
   app "TargetBridge.app"

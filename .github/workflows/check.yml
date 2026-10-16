@@ -55,12 +55,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Apple Silicon: sender (arm64-only) + receiver (arm64 build)
+          # Apple Silicon: arm64 builds
           - os: macos-15
             casks: targetbridge targetbridge-receiver
-          # Intel: receiver (x86_64 build) only; sender is arm64-only
+          # Intel: x86_64 builds
           - os: macos-15-intel
-            casks: targetbridge-receiver
+            casks: targetbridge targetbridge-receiver
     runs-on: ${{ matrix.os }}
     steps:
       - name: Check out repository

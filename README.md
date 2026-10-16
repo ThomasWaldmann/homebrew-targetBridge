@@ -1,7 +1,7 @@
 # homebrew-targetBridge
 
-Homebrew tap for [targetBridge](https://github.com/swellweb/targetBridge) — use an
-Intel Mac as an external display for an Apple Silicon Mac over Thunderbolt Bridge.
+Homebrew tap for [targetBridge](https://github.com/swellweb/targetBridge) — use a
+second Mac as an external display for another Mac over Thunderbolt Bridge.
 
 ## Install
 
@@ -12,28 +12,28 @@ brew tap swellweb/targetbridge
 Then install the app you need:
 
 ```sh
-# Sender — runs on the Apple Silicon Mac (Apple Silicon only)
+# Sender — runs on the Mac whose screen is extended
 brew install --cask targetbridge
 
-# Receiver — runs on the Mac used as the display (Intel or Apple Silicon)
+# Receiver — runs on the Mac used as the display
 brew install --cask targetbridge-receiver
 ```
 
-`targetbridge-receiver` automatically downloads the right build for your
-architecture.
+Both casks automatically download the right build (Apple Silicon or Intel) for
+your Mac.
 
 ## Casks
 
-| Cask | App | Architecture | Min. macOS |
+| Cask | App | Min. macOS (Apple Silicon) | Min. macOS (Intel) |
 | --- | --- | --- | --- |
-| `targetbridge` | TargetBridge (sender) | Apple Silicon | Sonoma (14) |
-| `targetbridge-receiver` | TargetBridge Receiver | Intel + Apple Silicon | Big Sur (11) |
+| `targetbridge` | TargetBridge (sender) | Sonoma (14) | Sonoma (14) |
+| `targetbridge-receiver` | TargetBridge Receiver | Sequoia (15) | Sonoma (14) |
 
 ## Upgrading
 
 Run the matching command on each machine.
 
-On the Apple Silicon Mac (sender):
+On the sender Mac:
 
 ```sh
 brew update
